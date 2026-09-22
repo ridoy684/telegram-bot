@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MD RIDOY HASAN - প্রোফাইল</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali&display=swap');
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans Bengali', sans-serif;
+      background: linear-gradient(90deg, #f0f2f5, #e3eaf1);
+      color: #222;
+      overflow-x: hidden;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    body.dark {
+      background-color: #121212;
+      color: #ddd;
+    }
+
+    .cover-photo {
+      width: 100%;
+      height: 220px;
+      background-image: url('https://i.imgur.com/uCtPBBz.jpg');
+      background-size: cover;
+      background-position: center;
+      border-bottom: 5px solid #ddd;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeSlideIn 0.8s ease forwards 0.1s;
+    }
+
+    .profile-container {
+      max-width: 800px;
+      margin: -70px auto 40px;
+      padding: 30px 20px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+      text-align: center;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeSlideIn 0.8s ease forwards 0.3s;
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+
+    body.dark .profile-container {
+      background: #1e1e1e;
+      box-shadow: 0 8px 30px rgba(255,255,255,0.1);
+    }
+
+    @keyframes fadeSlideIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .profile-pic {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      border: 5px solid white;
+      object-fit: cover;
+      margin-top: -65px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .profile-pic:hover {
+      transform: scale(1.07);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+    }
+
+    h1, p {
+      margin: 15px 0 8px;
+      color: inherit;
+      opacity: 1;
+      transition: opacity 0.3s ease;
+    }
+
+    .social-links {
+      margin: 20px 0;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      text-decoration: none;
+      border-radius: 30px;
+      color: white;
+      font-weight: 600;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+      user-select: none;
+    }
+
+    .social-links a svg {
+      width: 20px;
+      height: 20px;
+      fill: white;
+      transition: transform 0.3s ease;
+    }
+
+    .facebook {
+      background-color: #4267B2;
+    }
+
+    .tiktok {
+      background-color: #000;
+    }
+
+    .social-links a:hover {
+      transform: scale(1.12);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+    }
+
+    .social-links a:hover svg {
+      transform: rotate(12deg);
+    }
+
+    .edit-btn {
+      margin-top: 30px;
+      padding: 14px 28px;
+      font-size: 16px;
+      border: none;
+      border-radius: 50px;
+      background-color: #4CAF50;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+      transition: background 0.3s ease, transform 0.3s ease;
+      user-select: none;
+    }
+
+    .edit-btn:hover {
+      background-color: #3c9742;
+      transform: scale(1.05);
+    }
+
+    /* Toggle Buttons Container */
+    .top-left-controls {
+      position: fixed;
+      top: 15px;
+      left: 15px;
+      display: flex;
+      gap: 10px;
+      z-index: 1000;
+    }
+
+    .toggle-btn {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      font-size: 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: background-color 0.4s ease, transform 0.3s ease;
+      user-select: none;
+    }
+
+    .toggle-btn:hover {
+      background-color: #0056b3;
+      transform: scale(1.12);
+    }
+
+    /* Fade text for lang toggle */
+    .fade-text {
+      transition: opacity 0.25s ease;
+      opacity: 1;
+    }
+
+    .fade-text.fade-out {
+      opacity: 0;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Language & Dark Mode Toggle Buttons -->
+  <div class="top-left-controls">
+    <button id="langBtn" class="toggle-btn">English</button>
+    <button id="darkBtn" class="toggle-btn">🌙 ডার্ক মোড</button>
+  </div>
+
+  <div class="cover-photo"></div>
+
+  <div class="profile-container">
+    <img class="profile-pic" src="https://i.imgur.com/g1gA7om.jpg" alt="Profile Picture" />
+    
+    <h1 id="titleBn" class="fade-text">MD RIDOY HASAN</h1>
+    <h1 id="titleEn" class="fade-text" style="display:none;">MD RIDOY HASAN</h1>
+
+    <p id="aboutBn" class="fade-text">
+      আমি একজন ফ্রিল্যান্সার, ওয়েব ডেভেলপার এবং ভিডিও এডিটর।
+    </p>
+    <p id="aboutEn" class="fade-text" style="display:none;">
+      I am a freelancer, web developer, and video editor.
+    </p>
+
+    <div class="social-links">
+      <a href="https://www.facebook.com/share/17B98gqGp9/" class="facebook" target="_blank" aria-label="Facebook">
+        <!-- Facebook Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M279.14 288l14.22-92.66h-88.91V127.55c0-25.35 12.42-50.06 52.24-50.06H293V6.26S273.48 0 255.36 0C202.47 0 170.82 28.7 170.82 81.28V195.3H96.1V288h74.72v224h92.66V288z"/></svg>
+        Facebook
+      </a>
+      <a href="https://www.tiktok.com/@mr_ridoy_boss?_r=1&_t=ZS-99wxh26i548" class="tiktok" target="_blank" aria-label="TikTok">
+        <!-- TikTok Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M448,209.3V154.7c-36.2,0-71.1-11.5-100-32.8V320c0,70.7-57.3,128-128,128S92,390.7,92,320s57.3-128,128-128c9.1,0,18.1,1,26.8,3v81.9c-9.1-2.6-18.6-3.9-28.3-3.9c-39.8,0-72,32.2-72,72s32.2,72,72,72s72-32.2,72-72V0h80c0,71.3,57.7,129,128,129V209.3z"/></svg>
+        TikTok
+      </a>
+    </div>
+
+    <button class="edit-btn" onclick="alert('এই বাটনে নতুন ফিচার যোগ করা যাবে!')">আরও জানুন</button>
+  </div>
+
+  <script>
+    const langBtn = document.getElementById('langBtn');
+    const darkBtn = document.getElementById('darkBtn');
+
+    function fadeToggle(elementsToShow, elementsToHide, button, showText, hideText) {
+      // Fade out hide elements
+      elementsToHide.forEach(el => {
+        el.classList.add('fade-out');
+      });
+      // Fade out button text
+      button.classList.add('fade-out');
+
+      setTimeout(() => {
+        // Hide elements and remove fade-out
+        elementsToHide.forEach(el => {
+          el.style.display = 'none';
+          el.classList.remove('fade-out');
+        });
+        // Show elements and add fade-in
+        elementsToShow.forEach(el => {
+          el.style.display = 'block';
+          el.classList.remove('fade-out');
+        });
+        // Update button text and fade in
+        button.textContent = showText;
+        button.classList.remove('fade-out');
+      }, 250);
+    }
+
+    langBtn.addEventListener('click', () => {
+      const bnEls = [document.getElementById('titleBn'), document.getElementById('aboutBn')];
+      const enEls = [document.getElementById('titleEn'), document.getElementById('aboutEn')];
+      if (langBtn.textContent === 'English') {
+        fadeToggle(enEls, bnEls, langBtn, 'বাংলা', 'English');
+      } else {
+        fadeToggle(bnEls, enEls, langBtn, 'English', 'বাংলা');
+      }
+    });
+
+    darkBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      if (document.body.classList.contains('dark')) {
+        darkBtn.textContent = '☀️ লাইট মোড';
+      } else {
+        darkBtn.textContent = '🌙 ডার্ক মোড';
+      }
+    });
+  </script>
+
+</body>
+</html
